@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TransConnectDomainSchema",
+  "type": "object",
+  "properties": {
+    "vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "vehicle_id",
+          "license_plate",
+          "capacity_tons",
+          "operational_status",
+          "created_by_worker_id",
+          "approved_by_human_id",
+          "capacity_gap_code"
+        ],
+        "properties": {
+          "vehicle_id": { "type": "string", "pattern": "^VEH-[0-9]{5}$" },
+          "license_plate": { "type": "string" },
+          "capacity_tons": { "type": "number" },
+          "operational_status": { "type": "string", "enum": ["ACTIVE", "MAINTENANCE", "DECOMMISSIONED"] },
+          "created_by_worker_id": { "type": "string" },
+          "approved_by_human_id": { "type": "string" },
+          "capacity_gap_code": { "type": "string", "example": "GAP-TRANS-002" }
+        }
+      }
+    }
+  }
+}

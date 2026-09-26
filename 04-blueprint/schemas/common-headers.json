@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NexusCommonHeaders",
+  "type": "object",
+  "required": [
+    "X-Nexus-Tenant-ID",
+    "X-Digital-Worker-ID",
+    "X-Human-Owner-ID",
+    "X-Trace-ID"
+  ],
+  "properties": {
+    "X-Nexus-Tenant-ID": {
+      "type": "string",
+      "pattern": "^TNT-[A-Z0-9]{8}$",
+      "description": "Institutional tenant identifier"
+    },
+    "X-Digital-Worker-ID": {
+      "type": "string",
+      "pattern": "^WRK-[A-Z0-9]{8}$",
+      "description": "Digital Worker principal identifier"
+    },
+    "X-Human-Owner-ID": {
+      "type": "string",
+      "pattern": "^HUM-[A-Z0-9]{8}$",
+      "description": "Accountable Human Owner identifier"
+    },
+    "X-Trace-ID": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Distributed tracing correlation token"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+openapi: 3.0.3
+info:
+  title: 3B Nexus Core Platform Engines API
+  version: 1.0.0
+  description: Canonical interface definitions for the 11 Core Platform Engines.
+paths:
+  /v1/identity/authenticate:
+    post:
+      summary: Authenticate Tenant & Worker Principal
+      parameters:
+        - $ref: '#/components/parameters/X-Nexus-Tenant-ID'
+        - $ref: '#/components/parameters/X-Digital-Worker-ID'
+        - $ref: '#/components/parameters/X-Human-Owner-ID'
+        - $ref: '#/components/parameters/X-Trace-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [principal_id, token]
+              properties:
+                principal_id:
+                  type: string
+                token:
+                  type: string
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_token:
+                    type: string
+                  expires_at:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /v1/orchestration/dispatch:
+    post:
+      summary: Dispatch Task to Digital Worker
+      parameters:
+        - $ref: '#/components/parameters/X-Nexus-Tenant-ID'
+        - $ref: '#/components/parameters/X-Digital-Worker-ID'
+        - $ref: '#/components/parameters/X-Human-Owner-ID'
+        - $ref: '#/components/parameters/X-Trace-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [worker_role_id, payload, confidence_threshold]
+              properties:
+                worker_role_id:
+                  type: string
+                payload:
+                  type: object
+                confidence_threshold:
+                  type: number
+                  format: float
+                  example: 0.85
+      responses:
+        '200':
+          description: Dispatch executed or escalated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  execution_id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [COMPLETED, ESCALATED_TO_HUMAN, IN_PROGRESS]
+                  result:
+                    type: object
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+
+components:
+  parameters:
+    X-Nexus-Tenant-ID:
+      name: X-Nexus-Tenant-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Unique identifier for the institutional tenant.
+    X-Digital-Worker-ID:
+      name: X-Digital-Worker-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Service principal ID of the executing Digital Worker.
+    X-Human-Owner-ID:
+      name: X-Human-Owner-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Accountable Human Role Owner ID.
+    X-Trace-ID:
+      name: X-Trace-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Distributed trace ID for end-to-end auditability.
+
+  responses:
+    ErrorResponse:
+      description: Standardized Error Payload
+      content:
+        application/json:
+          schema:
+            $ref: './error-payload.json'

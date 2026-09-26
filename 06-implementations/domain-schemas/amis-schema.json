@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AMISDomainSchema",
+  "type": "object",
+  "properties": {
+    "students": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "student_id",
+          "full_name",
+          "program_code",
+          "enrollment_status",
+          "created_by_worker_id",
+          "approved_by_human_id",
+          "capacity_gap_code"
+        ],
+        "properties": {
+          "student_id": { "type": "string", "pattern": "^STU-[0-9]{6}$" },
+          "full_name": { "type": "string" },
+          "program_code": { "type": "string" },
+          "enrollment_status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "GRADUATED"] },
+          "created_by_worker_id": { "type": "string" },
+          "approved_by_human_id": { "type": "string" },
+          "capacity_gap_code": { "type": "string", "example": "GAP-AMIS-001" }
+        }
+      }
+    }
+  }
+}

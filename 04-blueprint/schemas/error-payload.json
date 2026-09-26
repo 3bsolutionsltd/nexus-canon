@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NexusErrorPayload",
+  "type": "object",
+  "required": [
+    "error_code",
+    "message",
+    "trace_id",
+    "timestamp",
+    "escalation_required"
+  ],
+  "properties": {
+    "error_code": {
+      "type": "string",
+      "enum": [
+        "CONFIDENCE_BREACH",
+        "PERMISSION_DENIED",
+        "RATE_LIMIT_EXCEEDED",
+        "ONTOLOGY_VIOLATION",
+        "HUMAN_ESCALATION_REDIRECT"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "escalation_required": {
+      "type": "boolean"
+    },
+    "escalation_target_human_id": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    }
+  }
+}
