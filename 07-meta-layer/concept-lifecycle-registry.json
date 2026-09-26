@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "last_updated": "2026-09-26",
+  "lifecycle_states": ["Proposed", "Validated", "Canonical", "Deprecated"],
+  "registry": [
+    {
+      "id": "TERM-001",
+      "term": "Institutional Capacity",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "The operational ability of an organization to deliver intended outcomes, coordinate effort, preserve memory, execute decisions, and maintain human accountability.",
+      "approved_date": "2026-09-26"
+    },
+    {
+      "id": "TERM-002",
+      "term": "Capacity Gap",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "A structural operational constraint within an institution that prevents it from achieving its target outcomes.",
+      "approved_date": "2026-09-26"
+    },
+    {
+      "id": "TERM-003",
+      "term": "Digital Worker",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "A governed, role-based, software-hosted work unit equipped with domain knowledge, memory, communication, and decision logic.",
+      "approved_date": "2026-09-26"
+    },
+    {
+      "id": "TERM-004",
+      "term": "Accountable Human Owner",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "The designated human worker holding ultimate legal, ethical, and operational responsibility for outcomes produced by a Digital Worker.",
+      "approved_date": "2026-09-26"
+    },
+    {
+      "id": "TERM-005",
+      "term": "Hybrid Workforce",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "An integrated organizational unit composed of human workers and governed Digital Workers collaborating around shared outcomes.",
+      "approved_date": "2026-09-26"
+    },
+    {
+      "id": "TERM-006",
+      "term": "Capacity Infrastructure",
+      "level": "Level 1",
+      "state": "Canonical",
+      "definition": "The foundational platform layer that hosts, runs, and governs Digital Workforces across an institution.",
+      "approved_date": "2026-09-26"
+    }
+  ]
+}
