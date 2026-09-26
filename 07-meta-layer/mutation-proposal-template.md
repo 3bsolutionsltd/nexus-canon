@@ -1,4 +1,4 @@
-# Canon Mutation Proposal (CMP)
+﻿# Canon Mutation Proposal (CMP)
 
 **CMP Number:** CMP-YYYYMMDD-01  
 **Proposed By:** [Author Name / Role]  
