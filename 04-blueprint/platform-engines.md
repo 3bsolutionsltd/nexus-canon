@@ -1,7 +1,23 @@
-# Level 4: Technical Blueprint — Core Platform Engines Specification
+# Level 4: Technical Blueprint ï¿½ Core Platform Engines Specification
 
 ## 1. Overview
-The 3B Nexus platform features ten modular **Agent Core Services** that provide autonomous reasoning, execution, memory, and communication capabilities across all industry implementations[cite: 8, 12].
+The 3B Nexus platform has eleven canonical **Core Platform Engines**. The authoritative registry is maintained in `core-platform-services.md`; this document provides detailed service descriptions and legacy-to-canonical terminology crosswalks.
+
+The canonical engine set is:
+
+1. Identity Engine
+2. Agent Runtime
+3. Orchestration Engine
+4. Knowledge Engine
+5. Memory Engine
+6. Workflow Engine
+7. Decision Engine
+8. Communication Engine
+9. Integration Fabric
+10. Analytics Engine
+11. Security & Governance Engine
+
+The service descriptions below are supporting detail and must not be treated as a competing engine catalog.
 
 ---
 

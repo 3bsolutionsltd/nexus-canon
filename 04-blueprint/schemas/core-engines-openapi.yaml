@@ -12,6 +12,7 @@ paths:
         - $ref: '#/components/parameters/X-Digital-Worker-ID'
         - $ref: '#/components/parameters/X-Human-Owner-ID'
         - $ref: '#/components/parameters/X-Trace-ID'
+        - $ref: '#/components/parameters/X-Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -42,14 +43,57 @@ paths:
         '403':
           $ref: '#/components/responses/ErrorResponse'
 
+  /v1/identity/token-revocations:
+    post:
+      summary: Revoke a Token
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token_id, reason]
+              properties:
+                token_id:
+                  type: string
+                reason:
+                  type: string
+                expires_at:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Token revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token_id, revoked]
+                properties:
+                  token_id:
+                    type: string
+                  revoked:
+                    type: boolean
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ErrorResponse'
+
   /v1/orchestration/dispatch:
     post:
       summary: Dispatch Task to Digital Worker
+      security:
+        - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/X-Nexus-Tenant-ID'
         - $ref: '#/components/parameters/X-Digital-Worker-ID'
         - $ref: '#/components/parameters/X-Human-Owner-ID'
         - $ref: '#/components/parameters/X-Trace-ID'
+        - $ref: '#/components/parameters/X-Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -84,7 +128,52 @@ paths:
         '422':
           $ref: '#/components/responses/ErrorResponse'
 
+  /v1/executions/{execution_id}:
+    get:
+      summary: Retrieve a tenant-scoped execution audit record
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/X-Nexus-Tenant-ID'
+        - name: execution_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Execution audit record
+          content:
+            application/json:
+              schema:
+                $ref: './execution-record.schema.json'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: Process is alive
+
+  /ready:
+    get:
+      summary: Execution-store readiness probe
+      responses:
+        '200':
+          description: Execution store is ready
+        '503':
+          description: Execution store is unavailable
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   parameters:
     X-Nexus-Tenant-ID:
       name: X-Nexus-Tenant-ID
@@ -114,6 +203,14 @@ components:
       schema:
         type: string
       description: Distributed trace ID for end-to-end auditability.
+    X-Idempotency-Key:
+      name: X-Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        minLength: 1
+      description: Optional tenant-scoped key preventing duplicate side effects on retry.
 
   responses:
     ErrorResponse:

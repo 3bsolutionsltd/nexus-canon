@@ -1,0 +1,22 @@
+{
+  "$schema": "./execution-record.schema.json",
+  "execution_id": "EXE-AMIS-000001",
+  "worker_id": "DW-AMIS-REGISTRAR-01",
+  "worker_version": "1.0.0",
+  "tenant_id": "TNT-AMIS0001",
+  "idempotency_key": "idem-example-001",
+  "state": "completed",
+  "started_at": "2026-09-26T09:00:00Z",
+  "completed_at": "2026-09-26T09:00:02Z",
+  "input_references": ["enrollment-request-001"],
+  "validation_results": ["identity verified", "required documents present"],
+  "process_version": "enrollment-rules-1.0.0",
+  "output_references": ["enrollment-decision-001"],
+  "delivery_status": "delivered",
+  "accountable_human_role": "Academic Registrar",
+  "approvals": [],
+  "warnings": [],
+  "escalations": [],
+  "failures": [],
+  "retry_of": null
+}

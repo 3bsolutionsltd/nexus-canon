@@ -14,7 +14,7 @@ Software, AI models, workflows, and integrations are tools through which institu
 
 ---
 
-## 📚 Knowledge Hierarchy (Levels 0–6)
+## 📚 Knowledge Hierarchy (Levels 0–7)
 
 The Canon follows a strict hierarchical knowledge framework[cite: 3, 5, 7, 13]:
 
@@ -27,6 +27,7 @@ The Canon follows a strict hierarchical knowledge framework[cite: 3, 5, 7, 13]:
 | **Level 4** | **Platform Blueprint** | Technical architecture: 11 Core Platform Services & adjacent infrastructure isolation[cite: 2, 3, 5, 7, 8, 13, 14]. |
 | **Level 5** | **Transformation Framework** | The 8-stage methodology (DWTF) for client workforce discovery and deployment[cite: 3, 5, 7, 13]. |
 | **Level 6** | **Standards & Governance** | Operational standards, certification rules, and portfolio reinterpretation maps[cite: 3, 5, 6, 7, 10, 13]. |
+| **Level 7** | **Canon Meta-Layer** | Execution, consistency, lifecycle, versioning, and evolution controls for the Canon[cite: 3, 5, 7, 13]. |
 
 ---
 
@@ -72,8 +73,8 @@ To link this Canon to specific solution repositories (e.g., AMIS, TransConnect, 
 git submodule add [https://github.com/3b-solutions/nexus-canon.git](https://github.com/3b-solutions/nexus-canon.git) docs/nexus-canon
 ```[cite: 8, 10, 14]
 
-### 2. IDE AI Assistant Auto-Grounding (Cursor / VSCode / Copilot)
-Create a `.cursorrules` or `.github/copilot-instructions.md` file in your root workspace containing:
+### 2. IDE AI Assistant Auto-Grounding (Cursor / VSCode)
+Create a `.cursorrules` or `.github/ai-instructions.md` file in your root workspace containing:
 
 ```text
 ALWAYS anchor architectural decisions, system design, and software generation in the canonical files under /docs/nexus-canon/[cite: 1, 2, 3, 5].
@@ -88,6 +89,28 @@ Before introducing any new term, feature name, or architecture concept into 3B N
 4. Will it still make sense in twenty years?[cite: 3, 7]
 5. Can it be taught?[cite: 3, 7]
 6. Does it change operational behavior?[cite: 3, 7]
+
+### 4. Implementation and Conformance
+Use the Digital Workforce Transformation Framework in `05-dwtf/` for institutional discovery and deployment. Each Digital Worker must have a machine-readable manifest under `06-implementations/workers/` that conforms to `04-blueprint/schemas/digital-worker.schema.json` and maps all nine canonical layers. Execution records must conform to `04-blueprint/schemas/execution-record.schema.json`.
+
+Run the local conformance check before proposing a release:
+
+```bash
+node .github/scripts/validate-canon.js
+```
+
+The check validates JSON documents, Digital Worker manifests, execution-record examples, and the canonical engine registry. CI runs the same check on every pull request and push to `main`.
+
+### 5. Runtime Boundary
+This repository is the **Canon and contract repository**, not the production runtime. Keep the following here:
+
+* canonical definitions, architecture, governance rules, and transformation methods;
+* OpenAPI contracts, JSON Schemas, Digital Worker manifests, and conformance fixtures;
+* terminology, structural, and contract validation checks.
+
+Implement the executable platform in a separate runtime repository (for example, `nexus-platform`) that consumes this repository at a pinned tag or commit. The runtime repository should contain the 11 shared engines, API services, integration adapters, deployment configuration, observability, migrations, and end-to-end tests. Sector repositories should consume both the runtime APIs and the same pinned Canon version.
+
+The boundary is intentional: the Canon defines what a compliant system means; the runtime implements how that system operates.
 
 ---
 

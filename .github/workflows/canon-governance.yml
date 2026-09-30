@@ -20,3 +20,9 @@ jobs:
 
       - name: Run Canon Terminology Lock Linter
         run: node .github/scripts/check-canon-terms.js
+
+      - name: Run Canon Conformance Validator
+        run: node .github/scripts/validate-canon.js
+
+      - name: Run Concept Validation Gate
+        run: node .github/scripts/validate-concept-gate.js

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../04-blueprint/schemas/digital-worker.schema.json",
+  "id": "DW-AMIS-REGISTRAR-01",
+  "name": "Digital Registrar",
+  "version": "1.0.0",
+  "status": "validated",
+  "role": {
+    "name": "Digital Registrar",
+    "description": "Validates standard enrollment requests and routes exceptions for human review.",
+    "domain": "education administration"
+  },
+  "inputs": [
+    {
+      "name": "enrollment_request",
+      "type": "EnrollmentRequest",
+      "source": "admissions_workflow",
+      "validation_rules": ["student identity is verified", "program and course codes are active", "required documents are present"]
+    }
+  ],
+  "process": {
+    "type": "rule-based",
+    "logic": "Validate the request against canonical academic rules, register eligible students, and escalate exceptions.",
+    "constraints": ["do not bypass prerequisite rules", "do not alter audit history", "escalate fee waivers and deadline exceptions"]
+  },
+  "outputs": [
+    {
+      "name": "enrollment_decision",
+      "type": "EnrollmentDecision",
+      "source": "digital_registrar",
+      "destination": "enrollment_workflow",
+      "format": "canonical AMIS enrollment decision",
+      "validation_rules": ["decision includes execution identifier", "decision includes rule version"]
+    }
+  ],
+  "kpis": [
+    { "name": "standard_request_turnaround", "measurement_function": "completed_at - started_at", "threshold": "within institutional service level" },
+    { "name": "valid_request_success_rate", "measurement_function": "completed_valid_requests / valid_requests", "threshold": 0.98 }
+  ],
+  "accountability": {
+    "accountable_human_role": "Academic Registrar",
+    "responsible": "DW-AMIS-REGISTRAR-01",
+    "consulted": ["Admissions Officer", "Academic Policy Owner"],
+    "informed": ["Head of Academic Affairs", "Internal Audit"]
+  },
+  "delegation": {
+    "tier": 2,
+    "authorized_actions": ["validate standard prerequisites", "register eligible students", "create an escalation request"],
+    "prohibited_actions": ["approve special exemptions", "alter grades", "override fee clearance", "alter audit records"]
+  },
+  "on_failure": {
+    "retry_policy": "Retry transient platform failures twice with bounded backoff; never retry validation or authorization failures.",
+    "escalation_path": "Academic Registrar for governance exceptions, ambiguous requests, and repeated failures.",
+    "logging": "Persist the failure reason, input references, rule version, trace identifier, and retry history."
+  },
+  "layer_mapping": {
+    "L1": { "statement": "Supports timely, accurate student enrollment.", "evidence": ["enrollment decision output", "turnaround KPI"] },
+    "L2": { "statement": "Addresses admissions and enrollment processing delays.", "evidence": ["baseline turnaround", "target success rate"] },
+    "L3": { "statement": "Executes the standard enrollment workflow using academic policy rules.", "evidence": ["admissions_workflow", "academic policy knowledge source"] },
+    "L4": { "statement": "Operates under the Academic Registrar's accountability.", "evidence": ["accountability.accountable_human_role"] },
+    "L5": { "statement": "Defines the Digital Registrar role and stable identity.", "evidence": ["id", "role"] },
+    "L6": { "statement": "Uses Tier 2 execution with explicit human escalation.", "evidence": ["delegation.tier", "on_failure.escalation_path"] },
+    "L7": { "statement": "Enforces authorization, validation, audit, and prohibited-action boundaries.", "evidence": ["process.constraints", "delegation.prohibited_actions"] },
+    "L8": { "statement": "Consumes shared identity, knowledge, decision, and workflow services.", "evidence": ["admissions_workflow", "academic policy knowledge source"] },
+    "L9": { "statement": "Feeds turnaround, success, escalation, and failure telemetry into improvement review.", "evidence": ["kpis", "on_failure.logging"] }
+  }
+}

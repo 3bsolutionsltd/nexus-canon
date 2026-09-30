@@ -11,6 +11,11 @@ const PROHIBITED_TERMS = {
   'prompt engineering': 'Digital Worker Instruction Architecture'
 };
 
+const VOCABULARY_REFERENCE_FILES = new Set([
+  path.join('01-ontology', 'canonical-definitions.md'),
+  path.join('07-meta-layer', 'consistency-audit-checklist.md')
+]);
+
 function scanDirectory(dir, fileList = []) {
   const files = fs.readdirSync(dir);
   files.forEach(file => {
@@ -30,16 +35,20 @@ let violations = 0;
 const files = scanDirectory(process.cwd());
 
 files.forEach(filePath => {
+  const relativePath = path.relative(process.cwd(), filePath);
+  if (VOCABULARY_REFERENCE_FILES.has(relativePath)) {
+    return;
+  }
   const content = fs.readFileSync(filePath, 'utf8');
   const lines = content.split('\n');
 
   lines.forEach((line, index) => {
     Object.keys(PROHIBITED_TERMS).forEach(prohibited => {
-      const regex = new RegExp(\\b\\b, 'gi');
+      const regex = new RegExp(`\\b${prohibited.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\b`, 'i');
       if (regex.test(line)) {
-        console.error(\x1b[31m[CCE VIOLATION]\x1b[0m :);
-        console.error(   Found prohibited term: "");
-        console.error(   Use canonical term instead: ""\n);
+        console.error(`[CCE VIOLATION] ${filePath}:${index + 1}`);
+        console.error(`  Found prohibited term: "${prohibited}"`);
+        console.error(`  Use canonical term instead: "${PROHIBITED_TERMS[prohibited]}"`);
         violations++;
       }
     });
@@ -47,8 +56,8 @@ files.forEach(filePath => {
 });
 
 if (violations > 0) {
-  console.error(\x1b[31mCanon Consistency Engine Failed:  terminology violation(s) found.\x1b[0m);
+  console.error(`Canon Consistency Engine Failed: ${violations} terminology violation(s) found.`);
   process.exit(1);
 } else {
-  console.log('\x1b[32mCanon Consistency Engine Passed: Terminology Lock intact.\x1b[0m');
+  console.log('Canon Consistency Engine Passed: Terminology Lock intact.');
 }
