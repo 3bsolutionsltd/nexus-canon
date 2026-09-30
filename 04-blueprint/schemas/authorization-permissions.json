@@ -1,0 +1,23 @@
+{
+  "$schema": "./authorization-permissions.schema.json",
+  "permissions": [
+    {
+      "id": "nexus:dispatch",
+      "description": "Allows dispatch of governed work to a registered Digital Worker.",
+      "scope": "tenant",
+      "audit_required": true
+    },
+    {
+      "id": "nexus:execution:read",
+      "description": "Allows retrieval of tenant-scoped execution audit records.",
+      "scope": "tenant",
+      "audit_required": true
+    },
+    {
+      "id": "nexus:token-revocation:admin",
+      "description": "Allows an authenticated administrator to revoke bearer tokens globally.",
+      "scope": "global",
+      "audit_required": true
+    }
+  ]
+}

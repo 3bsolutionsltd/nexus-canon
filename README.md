@@ -99,7 +99,7 @@ Run the local conformance check before proposing a release:
 node .github/scripts/validate-canon.js
 ```
 
-The check validates JSON documents, Digital Worker manifests, execution-record examples, and the canonical engine registry. CI runs the same check on every pull request and push to `main`.
+The check validates JSON documents, the authorization and token-revocation contract artifacts, Digital Worker manifests, execution-record examples, and the canonical engine registry. CI runs the same check on every pull request and push to `main`.
 
 ### 5. Runtime Boundary
 This repository is the **Canon and contract repository**, not the production runtime. Keep the following here:

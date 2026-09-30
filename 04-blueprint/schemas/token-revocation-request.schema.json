@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://3b-solutions.example/nexus/token-revocation-request.schema.json",
+  "title": "NexusTokenRevocationRequest",
+  "description": "Audited request to revoke a bearer token. The administrator identity is derived from the verified bearer token and cannot be supplied by the caller.",
+  "type": "object",
+  "required": ["token_id", "reason"],
+  "properties": {
+    "token_id": { "type": "string", "minLength": 1 },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "reason": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

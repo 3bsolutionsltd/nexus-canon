@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://3b-solutions.example/nexus/token-revocation.schema.json",
+  "title": "NexusTokenRevocationRecord",
+  "description": "Canonical durable record for an audited bearer-token revocation. Repeating the same token_id is idempotent and refreshes the recorded mutation metadata.",
+  "type": "object",
+  "required": ["token_id", "revoked_at", "revoked_by", "reason"],
+  "properties": {
+    "token_id": { "type": "string", "minLength": 1 },
+    "revoked_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "revoked_by": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

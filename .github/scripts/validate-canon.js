@@ -33,6 +33,57 @@ readJson(workerSchemaPath);
 readJson(executionSchemaPath);
 readJson('04-blueprint/schemas/execution-record.example.json');
 readJson('07-meta-layer/concept-lifecycle-registry.json');
+const permissionSchema = readJson('04-blueprint/schemas/authorization-permissions.schema.json');
+const permissionCatalog = readJson('04-blueprint/schemas/authorization-permissions.json');
+const tokenRevocationRequestSchema = readJson('04-blueprint/schemas/token-revocation-request.schema.json');
+const tokenRevocationSchema = readJson('04-blueprint/schemas/token-revocation.schema.json');
+
+if (permissionSchema && permissionSchema.title !== 'NexusAuthorizationPermissionCatalog') {
+  errors.push('04-blueprint/schemas/authorization-permissions.schema.json: unexpected schema title');
+}
+if (permissionCatalog) {
+  if (!Array.isArray(permissionCatalog.permissions) || permissionCatalog.permissions.length === 0) {
+    errors.push('04-blueprint/schemas/authorization-permissions.json: permissions must be a non-empty array');
+  } else {
+    permissionCatalog.permissions.forEach((permission, index) => {
+      requireFields(permission, ['id', 'description', 'scope', 'audit_required'], `authorization permission ${index}`);
+    });
+    ['nexus:dispatch', 'nexus:execution:read', 'nexus:token-revocation:admin'].forEach(permissionId => {
+      if (!permissionCatalog.permissions.some(permission => permission.id === permissionId)) {
+        errors.push(`04-blueprint/schemas/authorization-permissions.json: missing permission ${permissionId}`);
+      }
+    });
+  }
+}
+if (tokenRevocationSchema) {
+  ['token_id', 'revoked_at', 'revoked_by', 'reason'].forEach(field => {
+    if (!tokenRevocationSchema.required || !tokenRevocationSchema.required.includes(field)) {
+      errors.push(`04-blueprint/schemas/token-revocation.schema.json: missing required field ${field}`);
+    }
+  });
+}
+if (tokenRevocationRequestSchema) {
+  ['token_id', 'reason'].forEach(field => {
+    if (!tokenRevocationRequestSchema.required || !tokenRevocationRequestSchema.required.includes(field)) {
+      errors.push(`04-blueprint/schemas/token-revocation-request.schema.json: missing required field ${field}`);
+    }
+  });
+}
+
+const coreOpenApi = fs.readFileSync(path.join(root, '04-blueprint/schemas/core-engines-openapi.yaml'), 'utf8');
+const revocationPathStart = coreOpenApi.indexOf('  /v1/identity/token-revocations:');
+const nextPathStart = coreOpenApi.indexOf('\n  /', revocationPathStart + 1);
+const revocationContract = revocationPathStart >= 0
+  ? coreOpenApi.slice(revocationPathStart, nextPathStart >= 0 ? nextPathStart : undefined)
+  : '';
+['nexus:token-revocation:admin', "'400'", "'401'", "'403'", "'422'", "'503'"].forEach(requiredText => {
+  if (!revocationContract.includes(requiredText)) {
+    errors.push(`04-blueprint/schemas/core-engines-openapi.yaml: token revocation contract missing ${requiredText}`);
+  }
+});
+if (!revocationContract.includes("$ref: './token-revocation-request.schema.json'")) {
+  errors.push('04-blueprint/schemas/core-engines-openapi.yaml: token revocation request schema is not referenced');
+}
 
 const workerDirectory = path.join(root, '06-implementations', 'workers');
 if (!fs.existsSync(workerDirectory)) {
@@ -74,4 +125,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Canon conformance passed: JSON documents, worker manifests, execution example, and 11-engine catalog are valid.');
+console.log('Canon conformance passed: JSON documents, authorization catalog, token-revocation contract, worker manifests, execution example, and 11-engine catalog are valid.');

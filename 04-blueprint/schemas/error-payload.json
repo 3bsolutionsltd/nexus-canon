@@ -14,10 +14,12 @@
       "type": "string",
       "enum": [
         "CONFIDENCE_BREACH",
+        "AUTHENTICATION_REQUIRED",
         "PERMISSION_DENIED",
         "RATE_LIMIT_EXCEEDED",
         "ONTOLOGY_VIOLATION",
-        "HUMAN_ESCALATION_REDIRECT"
+        "HUMAN_ESCALATION_REDIRECT",
+        "REVOCATION_UNAVAILABLE"
       ]
     },
     "message": {

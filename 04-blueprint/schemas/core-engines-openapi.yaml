@@ -46,6 +46,8 @@ paths:
   /v1/identity/token-revocations:
     post:
       summary: Revoke a Token
+      description: Requires the global nexus:token-revocation:admin permission. Every mutation must be audited with the verified administrator subject and a reason.
+      x-required-permission: nexus:token-revocation:admin
       security:
         - bearerAuth: []
       requestBody:
@@ -53,16 +55,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              required: [token_id, reason]
-              properties:
-                token_id:
-                  type: string
-                reason:
-                  type: string
-                expires_at:
-                  type: string
-                  format: date-time
+              $ref: './token-revocation-request.schema.json'
       responses:
         '200':
           description: Token revoked
@@ -81,6 +74,10 @@ paths:
         '403':
           $ref: '#/components/responses/ErrorResponse'
         '422':
+          $ref: '#/components/responses/ErrorResponse'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '503':
           $ref: '#/components/responses/ErrorResponse'
 
   /v1/orchestration/dispatch:
