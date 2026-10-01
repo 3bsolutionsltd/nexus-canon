@@ -15,7 +15,8 @@ This checklist tracks contract and governance work for the authorization assignm
 - [x] Extend Canon conformance validation to register the new schemas and fixtures.
 - [x] Validate the contract against the Canon six validation questions and record the decision in `07-meta-layer/authorization-assignment-provider-validation.md`.
 - [x] Prepare `CMP-20261001-01-authorization-assignment-provider.md` for Canon Evolution Protocol review.
-- [ ] Approve the contract through the Canon Evolution Protocol.
+- [x] Complete the scoped consistency audit in `07-meta-layer/authorization-assignment-provider-consistency-audit.md`.
+- [x] Approve the contract through the Canon Evolution Protocol.
 - [ ] Publish a Canon minor release containing the provider contract.
 - [ ] Pin the new Canon release in `nexus-platform`.
 - [ ] Add a runtime `AuthorizationAssignmentProvider` adapter boundary.
@@ -27,7 +28,7 @@ This checklist tracks contract and governance work for the authorization assignm
 - [ ] Validate the provider boundary with PostgreSQL-backed assignment persistence if durable assignments are introduced.
 - [ ] Record deployment, authentication, rotation, failover, and operational evidence for a real provider.
 
-The active item is the first unchecked governance step after the initial contract artifact slice: validate the contract against the Canon six validation questions before publishing a release.
+Formal Canon Evolution Protocol approval is complete. The next step is publishing Canon 1.2.0. Release publication and runtime consumption remain blocked until that approval is recorded.
 
 ## Completed In This Increment
 

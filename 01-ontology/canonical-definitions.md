@@ -1,4 +1,4 @@
-# Level 1: Foundational Ontology — The Core Language of Intelligent Digital Workforces
+# Level 1: Foundational Ontology ï¿½ The Core Language of Intelligent Digital Workforces
 
 ## 1. Executive Context & Scope
 The 3B Nexus Ontology provides the authoritative vocabulary and conceptual relationships governing all 3B Solutions platforms, engineering architectures, and client implementations. It transitions 3B Solutions from a vendor of isolated software products into a provider of **Digital Workforce Infrastructure**.
@@ -12,7 +12,7 @@ The 3B Nexus Ontology provides the authoritative vocabulary and conceptual relat
 * **Operational Boundary:** Capacity is measured by outcome delivery (e.g., students onboarded, routes managed, claims processed) rather than software adoption, user logins, or feature usage.
 
 ### 2.2. Capacity Gap
-* **Definition:** A structural operational constraint within an institution—such as personnel shortages, fragmented institutional memory, manual coordination delays, high transaction volume, or compliance bottlenecks—that prevents the institution from achieving its operational potential.
+* **Definition:** A structural operational constraint within an institutionï¿½such as personnel shortages, fragmented institutional memory, manual coordination delays, high transaction volume, or compliance bottlenecksï¿½that prevents the institution from achieving its operational potential.
 * **Operational Boundary:** A capacity gap is not solved by simply adding software user interfaces; it requires adding operational workforce units that actively absorb work.
 
 ### 2.3. Digital Worker
@@ -30,6 +30,14 @@ The 3B Nexus Ontology provides the authoritative vocabulary and conceptual relat
 ### 2.6. Capacity Infrastructure
 * **Definition:** The foundational platform layer (comprising platform services, agent runtimes, orchestration, governance engines, memory, and integrations) that hosts, runs, and governs Digital Workforces across an institution.
 * **Operational Boundary:** Products across sectors (e.g., AMIS for Education, TransConnect for Transport) are not separate code bases, but specialized **Workforce Implementations** built upon shared Capacity Infrastructure.
+
+### 2.7. Authorization Assignment Provider
+* **Definition:** A governed external authority that supplies assignment facts connecting an authenticated human or Digital Worker principal to one or more existing Canon roles within a verified tenant and, when required, institution context.
+* **Operational Boundary:** The provider does not define permissions, role semantics, policy expressions, or authorization decisions. Canon defines role meaning and the runtime resolves and enforces the resulting permissions.
+
+### 2.8. Authorization Assignment
+* **Definition:** A versioned, auditable relationship stating that a principal is assigned to a Canon role for a defined tenant and optional institution context.
+* **Operational Boundary:** An assignment cannot widen tenant or institution scope, substitute for verified identity, or create permissions outside the pinned Canon release. Unavailable, malformed, or incompatible assignment evidence fails closed.
 
 ---
 

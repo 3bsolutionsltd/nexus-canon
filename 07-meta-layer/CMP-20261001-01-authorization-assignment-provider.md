@@ -20,9 +20,11 @@ Add:
 - `04-blueprint/authorization-assignment-provider.md`
 - `04-blueprint/schemas/authorization-assignment-request.schema.json`
 - `04-blueprint/schemas/authorization-assignment-response.schema.json`
-- Assignment request and response conformance fixtures.
+- `04-blueprint/schemas/authorization-assignment-error.schema.json`
+- Assignment request, response, and error conformance fixtures.
 - Canon conformance checks for the new artifacts.
 - `07-meta-layer/authorization-assignment-provider-validation.md`.
+- `07-meta-layer/authorization-assignment-provider-consistency-audit.md`.
 
 The contract defines `resolveAssignments`. Providers return assignment facts for existing Canon roles. They do not define permissions, role semantics, policy expressions, or authorization decisions. The runtime validates assignments against the pinned Canon release and fails closed for denial, provider unavailability, contract-invalid responses, scope mismatch, and unsupported releases.
 
@@ -45,3 +47,21 @@ The contract defines `resolveAssignments`. Providers return assignment facts for
 ## 5. Review Gate
 
 Formal Canon Evolution Protocol approval is required before publishing a release and before the runtime pins this contract. Transport, provider credentials, deployment, caching implementation, and operational failover remain runtime or deployment concerns.
+
+## 6. Approval Record
+
+**Decision:** Approved  
+**State transition:** Validated  
+**Approving authority:** Nexus Architecture Board  
+**Approved by:** Stephen Omwony / NEXUS FOUNDER 
+**Decision date:** 2026-10-01  
+**Scope:** Authorization Assignment Provider contract  
+**Conditions:**
+- Publish as Canon 1.2.0.
+- Runtime must consume Canon role semantics without inventing permissions.
+- External provider deployment evidence remains a separate readiness gate.
+
+**Evidence:**
+- authorization-assignment-provider-validation.md
+- authorization-assignment-provider-consistency-audit.md
+- Canon conformance validation

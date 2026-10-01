@@ -2,6 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://3b-solutions.example/nexus/authorization-assignment-response.schema.json",
   "title": "NexusAuthorizationAssignmentResponse",
+  "description": "Canonical role assignment facts returned for Level 4 Identity and Security & Governance services under the Level 1 Authorization Assignment concept.",
+  "x-parent-concept": "Authorization Assignment",
+  "x-core-platform-engines": ["Identity Engine", "Security & Governance Engine"],
   "type": "object",
   "required": ["canon_release", "evaluated_at", "assignment_version", "assignments"],
   "properties": {

@@ -9,6 +9,15 @@ This contract defines the boundary between the Nexus runtime and an external pro
 - The runtime validates the provider response against the pinned Canon release, resolves the returned roles through the Canon catalog, and enforces the resulting permissions.
 - A provider must not return permissions or role definitions that are absent from the pinned Canon release.
 
+## Reference-model alignment
+
+This contract operates across the following canonical layers:
+
+- **Layer 4, Human Role:** identifies the accountable human authority for assignments involving human principals.
+- **Layer 5, Digital Worker:** identifies the governed Digital Worker principal and its role boundary.
+- **Layer 7, Governance and Trust:** applies role, permission, tenant, institution, audit, and fail-closed rules.
+- **Layer 8, Nexus Platform Services:** is implemented by the Identity Engine and Security & Governance Engine through a runtime adapter.
+
 ## Operation
 
 The first contract operation is `resolveAssignments`.

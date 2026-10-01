@@ -2,6 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://3b-solutions.example/nexus/authorization-assignment-error.schema.json",
   "title": "NexusAuthorizationAssignmentError",
+  "description": "Fail-closed Level 4 provider outcome for the Level 1 Authorization Assignment concept.",
+  "x-parent-concept": "Authorization Assignment",
+  "x-core-platform-engines": ["Identity Engine", "Security & Governance Engine"],
   "type": "object",
   "required": ["code", "message", "request_id"],
   "properties": {
