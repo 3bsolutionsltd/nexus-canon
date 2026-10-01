@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = process.cwd();
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const errors = [];
 
 function readJson(relativePath) {
@@ -27,6 +28,18 @@ function requireFields(value, fields, label) {
   });
 }
 
+function requireString(value, field, label) {
+  if (!value || typeof value[field] !== 'string' || value[field].trim().length === 0) {
+    errors.push(`${label}: ${field} must be a non-empty string`);
+  }
+}
+
+function requireDateTime(value, field, label) {
+  if (typeof value?.[field] !== 'string' || Number.isNaN(Date.parse(value[field]))) {
+    errors.push(`${label}: ${field} must be an ISO date-time string`);
+  }
+}
+
 const workerSchemaPath = '04-blueprint/schemas/digital-worker.schema.json';
 const executionSchemaPath = '04-blueprint/schemas/execution-record.schema.json';
 readJson(workerSchemaPath);
@@ -37,6 +50,10 @@ const permissionSchema = readJson('04-blueprint/schemas/authorization-permission
 const permissionCatalog = readJson('04-blueprint/schemas/authorization-permissions.json');
 const tokenRevocationRequestSchema = readJson('04-blueprint/schemas/token-revocation-request.schema.json');
 const tokenRevocationSchema = readJson('04-blueprint/schemas/token-revocation.schema.json');
+const validRequestFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-request.valid.json');
+const invalidRequestFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-request.invalid.json');
+const validRecordFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-record.valid.json');
+const invalidRecordFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-record.invalid.json');
 
 if (permissionSchema && permissionSchema.title !== 'NexusAuthorizationPermissionCatalog') {
   errors.push('04-blueprint/schemas/authorization-permissions.schema.json: unexpected schema title');
@@ -54,6 +71,31 @@ if (permissionCatalog) {
       }
     });
   }
+  if (!Array.isArray(permissionCatalog.roles) || permissionCatalog.roles.length === 0) {
+    errors.push('04-blueprint/schemas/authorization-permissions.json: roles must be a non-empty array');
+  } else {
+    const permissionIds = new Set(permissionCatalog.permissions?.map(permission => permission.id) || []);
+    const roleIds = new Set();
+    permissionCatalog.roles.forEach((role, index) => {
+      requireFields(role, ['id', 'description', 'principal_types', 'scope', 'permissions', 'audit_required'], `authorization role ${index}`);
+      if (roleIds.has(role.id)) {
+        errors.push(`authorization role ${index}: duplicate role id ${role.id}`);
+      }
+      roleIds.add(role.id);
+      if (!Array.isArray(role.principal_types) || role.principal_types.length === 0) {
+        errors.push(`authorization role ${index}: principal_types must be a non-empty array`);
+      }
+      if (!Array.isArray(role.permissions) || role.permissions.length === 0) {
+        errors.push(`authorization role ${index}: permissions must be a non-empty array`);
+      } else {
+        role.permissions.forEach(permissionId => {
+          if (!permissionIds.has(permissionId)) {
+            errors.push(`authorization role ${index}: unknown permission ${permissionId}`);
+          }
+        });
+      }
+    });
+  }
 }
 if (tokenRevocationSchema) {
   ['token_id', 'revoked_at', 'revoked_by', 'reason'].forEach(field => {
@@ -68,6 +110,20 @@ if (tokenRevocationRequestSchema) {
       errors.push(`04-blueprint/schemas/token-revocation-request.schema.json: missing required field ${field}`);
     }
   });
+}
+if (validRequestFixture) {
+  requireString(validRequestFixture, 'token_id', 'valid token revocation request fixture');
+  requireString(validRequestFixture, 'reason', 'valid token revocation request fixture');
+}
+if (invalidRequestFixture && invalidRequestFixture.reason !== undefined) {
+  errors.push('04-blueprint/schemas/fixtures/token-revocation-request.invalid.json: fixture must omit reason');
+}
+if (validRecordFixture) {
+  ['token_id', 'revoked_by', 'reason'].forEach(field => requireString(validRecordFixture, field, 'valid token revocation record fixture'));
+  ['revoked_at'].forEach(field => requireDateTime(validRecordFixture, field, 'valid token revocation record fixture'));
+}
+if (invalidRecordFixture && invalidRecordFixture.revoked_by !== undefined) {
+  errors.push('04-blueprint/schemas/fixtures/token-revocation-record.invalid.json: fixture must omit revoked_by');
 }
 
 const coreOpenApi = fs.readFileSync(path.join(root, '04-blueprint/schemas/core-engines-openapi.yaml'), 'utf8');

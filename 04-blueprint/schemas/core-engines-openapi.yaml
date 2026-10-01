@@ -71,14 +71,24 @@ paths:
                     type: boolean
         '401':
           $ref: '#/components/responses/ErrorResponse'
+          description: Authentication is required.
+          x-error-codes: [AUTHENTICATION_REQUIRED]
         '403':
           $ref: '#/components/responses/ErrorResponse'
+          description: The token-revocation administrator permission or administrator subject is missing.
+          x-error-codes: [PERMISSION_DENIED]
         '422':
           $ref: '#/components/responses/ErrorResponse'
+          description: The token identifier, reason, or optional expiry is invalid.
+          x-error-codes: [ONTOLOGY_VIOLATION]
         '400':
           $ref: '#/components/responses/ErrorResponse'
+          description: The request body is malformed JSON.
+          x-error-codes: [INVALID_REQUEST]
         '503':
           $ref: '#/components/responses/ErrorResponse'
+          description: The token-revocation administration store is unavailable.
+          x-error-codes: [REVOCATION_UNAVAILABLE]
 
   /v1/orchestration/dispatch:
     post:

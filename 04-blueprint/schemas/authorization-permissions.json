@@ -19,5 +19,31 @@
       "scope": "global",
       "audit_required": true
     }
+  ],
+  "roles": [
+    {
+      "id": "nexus:role:tenant-operator",
+      "description": "Allows a human or Digital Worker operator to dispatch governed tenant work and read tenant execution records.",
+      "principal_types": ["human", "digital_worker"],
+      "scope": "tenant",
+      "permissions": ["nexus:dispatch", "nexus:execution:read"],
+      "audit_required": true
+    },
+    {
+      "id": "nexus:role:security-administrator",
+      "description": "Allows a human security administrator to revoke bearer tokens globally.",
+      "principal_types": ["human"],
+      "scope": "global",
+      "permissions": ["nexus:token-revocation:admin"],
+      "audit_required": true
+    },
+    {
+      "id": "nexus:role:security-worker",
+      "description": "Allows a specifically delegated Digital Worker security operator to revoke bearer tokens globally.",
+      "principal_types": ["digital_worker"],
+      "scope": "global",
+      "permissions": ["nexus:token-revocation:admin"],
+      "audit_required": true
+    }
   ]
 }

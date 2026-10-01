@@ -3,8 +3,9 @@
   "$id": "https://3b-solutions.example/nexus/authorization-permissions.schema.json",
   "title": "NexusAuthorizationPermissionCatalog",
   "type": "object",
-  "required": ["permissions"],
+  "required": ["permissions", "roles"],
   "properties": {
+    "$schema": { "type": "string" },
     "permissions": {
       "type": "array",
       "items": {
@@ -14,6 +15,33 @@
           "id": { "type": "string", "pattern": "^nexus:[a-z0-9-]+:[a-z0-9-]+$" },
           "description": { "type": "string", "minLength": 1 },
           "scope": { "type": "string", "enum": ["tenant", "global"] },
+          "audit_required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "principal_types", "scope", "permissions", "audit_required"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^nexus:role:[a-z0-9-]+$" },
+          "description": { "type": "string", "minLength": 1 },
+          "principal_types": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["human", "digital_worker"] },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "scope": { "type": "string", "enum": ["tenant", "global"] },
+          "permissions": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^nexus:[a-z0-9-]+:[a-z0-9-]+$" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
           "audit_required": { "type": "boolean" }
         },
         "additionalProperties": false

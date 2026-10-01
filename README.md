@@ -50,7 +50,8 @@ nexus-canon/
 │   └── workforce-design.md            # Human & Digital Workforce composition patterns
 ├── 04-blueprint/
 │   ├── core-platform-services.md      # Level 4: The 11 Core Reusable Platform Engines
-│   └── adjacent-infrastructure.md    # Integration rules for FinOS, GeoCore, Identity, etc.
+│   ├── adjacent-infrastructure.md      # Integration rules for FinOS, GeoCore, Identity, etc.
+│   └── schemas/                        # OpenAPI, permission, role, worker, and data contracts
 ├── 05-dwtf/
 │   └── transformation-framework.md    # Level 5: 8-Stage Digital Workforce Transformation Framework
 └── 06-implementations/
@@ -92,6 +93,8 @@ Before introducing any new term, feature name, or architecture concept into 3B N
 
 ### 4. Implementation and Conformance
 Use the Digital Workforce Transformation Framework in `05-dwtf/` for institutional discovery and deployment. Each Digital Worker must have a machine-readable manifest under `06-implementations/workers/` that conforms to `04-blueprint/schemas/digital-worker.schema.json` and maps all nine canonical layers. Execution records must conform to `04-blueprint/schemas/execution-record.schema.json`.
+
+Authorization is contract-first. `04-blueprint/schemas/authorization-permissions.json` defines the explicit permission catalog and the canonical role-to-permission mappings. Each role declares its allowed principal types, scope, permission set, and audit requirement. Runtime identity providers may issue the mapped permissions, but they must not invent role semantics outside this catalog.
 
 Run the local conformance check before proposing a release:
 
