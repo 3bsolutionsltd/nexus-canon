@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://3b-solutions.example/nexus/authorization-assignment-request.schema.json",
+  "title": "NexusAuthorizationAssignmentRequest",
+  "type": "object",
+  "required": ["subject", "principal_type", "tenant_id", "canon_release", "request_id"],
+  "properties": {
+    "subject": { "type": "string", "minLength": 1 },
+    "principal_type": { "type": "string", "enum": ["human", "digital_worker"] },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "institution_id": { "type": "string", "minLength": 1 },
+    "canon_release": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "request_id": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

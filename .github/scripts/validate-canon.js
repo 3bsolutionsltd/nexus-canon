@@ -50,6 +50,14 @@ const permissionSchema = readJson('04-blueprint/schemas/authorization-permission
 const permissionCatalog = readJson('04-blueprint/schemas/authorization-permissions.json');
 const tokenRevocationRequestSchema = readJson('04-blueprint/schemas/token-revocation-request.schema.json');
 const tokenRevocationSchema = readJson('04-blueprint/schemas/token-revocation.schema.json');
+const assignmentRequestSchema = readJson('04-blueprint/schemas/authorization-assignment-request.schema.json');
+const assignmentResponseSchema = readJson('04-blueprint/schemas/authorization-assignment-response.schema.json');
+const assignmentErrorSchema = readJson('04-blueprint/schemas/authorization-assignment-error.schema.json');
+const validAssignmentRequestFixture = readJson('04-blueprint/schemas/fixtures/authorization-assignment-request.valid.json');
+const invalidAssignmentRequestFixture = readJson('04-blueprint/schemas/fixtures/authorization-assignment-request.invalid.json');
+const validAssignmentResponseFixture = readJson('04-blueprint/schemas/fixtures/authorization-assignment-response.valid.json');
+const invalidAssignmentResponseFixture = readJson('04-blueprint/schemas/fixtures/authorization-assignment-response.invalid.json');
+const validAssignmentErrorFixture = readJson('04-blueprint/schemas/fixtures/authorization-assignment-error.valid.json');
 const validRequestFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-request.valid.json');
 const invalidRequestFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-request.invalid.json');
 const validRecordFixture = readJson('04-blueprint/schemas/fixtures/token-revocation-record.valid.json');
@@ -111,6 +119,26 @@ if (tokenRevocationRequestSchema) {
     }
   });
 }
+if (assignmentRequestSchema) {
+  if (assignmentRequestSchema.title !== 'NexusAuthorizationAssignmentRequest') {
+    errors.push('04-blueprint/schemas/authorization-assignment-request.schema.json: unexpected schema title');
+  }
+  ['subject', 'principal_type', 'tenant_id', 'canon_release', 'request_id'].forEach(field => {
+    if (!assignmentRequestSchema.required?.includes(field)) {
+      errors.push(`04-blueprint/schemas/authorization-assignment-request.schema.json: missing required field ${field}`);
+    }
+  });
+}
+if (assignmentResponseSchema) {
+  if (assignmentResponseSchema.title !== 'NexusAuthorizationAssignmentResponse') {
+    errors.push('04-blueprint/schemas/authorization-assignment-response.schema.json: unexpected schema title');
+  }
+  ['canon_release', 'evaluated_at', 'assignment_version', 'assignments'].forEach(field => {
+    if (!assignmentResponseSchema.required?.includes(field)) {
+      errors.push(`04-blueprint/schemas/authorization-assignment-response.schema.json: missing required field ${field}`);
+    }
+  });
+}
 if (validRequestFixture) {
   requireString(validRequestFixture, 'token_id', 'valid token revocation request fixture');
   requireString(validRequestFixture, 'reason', 'valid token revocation request fixture');
@@ -124,6 +152,37 @@ if (validRecordFixture) {
 }
 if (invalidRecordFixture && invalidRecordFixture.revoked_by !== undefined) {
   errors.push('04-blueprint/schemas/fixtures/token-revocation-record.invalid.json: fixture must omit revoked_by');
+}
+if (validAssignmentRequestFixture) {
+  ['subject', 'principal_type', 'tenant_id', 'canon_release', 'request_id'].forEach(field => requireString(validAssignmentRequestFixture, field, 'valid authorization assignment request fixture'));
+}
+if (invalidAssignmentRequestFixture && invalidAssignmentRequestFixture.canon_release !== 'not-a-release') {
+  errors.push('04-blueprint/schemas/fixtures/authorization-assignment-request.invalid.json: fixture must contain an invalid Canon release');
+}
+if (validAssignmentResponseFixture) {
+  ['canon_release', 'evaluated_at', 'assignment_version'].forEach(field => requireString(validAssignmentResponseFixture, field, 'valid authorization assignment response fixture'));
+  if (!Array.isArray(validAssignmentResponseFixture.assignments)) {
+    errors.push('valid authorization assignment response fixture: assignments must be an array');
+  }
+}
+if (assignmentErrorSchema) {
+  if (assignmentErrorSchema.title !== 'NexusAuthorizationAssignmentError') {
+    errors.push('04-blueprint/schemas/authorization-assignment-error.schema.json: unexpected schema title');
+  }
+  ['code', 'message', 'request_id'].forEach(field => {
+    if (!assignmentErrorSchema.required?.includes(field)) {
+      errors.push(`04-blueprint/schemas/authorization-assignment-error.schema.json: missing required field ${field}`);
+    }
+  });
+}
+if (invalidAssignmentResponseFixture && invalidAssignmentResponseFixture.assignments?.[0]?.unexpected !== true) {
+  errors.push('04-blueprint/schemas/fixtures/authorization-assignment-response.invalid.json: fixture must contain an undeclared assignment field');
+}
+if (validAssignmentErrorFixture) {
+  ['code', 'message', 'request_id'].forEach(field => requireString(validAssignmentErrorFixture, field, 'valid authorization assignment error fixture'));
+  if (!['ASSIGNMENT_DENIED', 'PROVIDER_UNAVAILABLE', 'CONTRACT_INVALID'].includes(validAssignmentErrorFixture.code)) {
+    errors.push('valid authorization assignment error fixture: code is not canonical');
+  }
 }
 
 const coreOpenApi = fs.readFileSync(path.join(root, '04-blueprint/schemas/core-engines-openapi.yaml'), 'utf8');

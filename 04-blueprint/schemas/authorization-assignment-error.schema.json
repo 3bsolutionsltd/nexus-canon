@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://3b-solutions.example/nexus/authorization-assignment-error.schema.json",
+  "title": "NexusAuthorizationAssignmentError",
+  "type": "object",
+  "required": ["code", "message", "request_id"],
+  "properties": {
+    "code": { "type": "string", "enum": ["ASSIGNMENT_DENIED", "PROVIDER_UNAVAILABLE", "CONTRACT_INVALID"] },
+    "message": { "type": "string", "minLength": 1 },
+    "request_id": { "type": "string", "minLength": 1 },
+    "retryable": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

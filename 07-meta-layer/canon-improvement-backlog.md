@@ -1,6 +1,33 @@
 # Canon Improvement Backlog
 
-This checklist tracks contract and governance work for the token-revocation administration slice. A checked item has local conformance evidence; it is not a production-readiness claim for the entire platform.
+This checklist tracks contract and governance work for the authorization assignment-provider improvement. A checked item has local conformance evidence; it is not a production-readiness claim for the entire platform.
+
+## Authorization Assignment Provider Worklist
+
+- [x] Define the provider boundary as assignment resolution, not a second permission or policy engine.
+- [x] Define Canon authority, runtime authority, provider authority, and the Canon release compatibility rule.
+- [x] Define `resolveAssignments` request semantics for subject, principal type, tenant, institution, Canon release, and request correlation.
+- [x] Define assignment response semantics for Canon role IDs, tenant/institution context, evaluation time, and assignment version.
+- [x] Define fail-closed classifications for assignment denial, provider unavailability, and contract-invalid responses.
+- [x] Add the transport-neutral provider contract document.
+- [x] Add request and response JSON Schemas.
+- [x] Add valid and intentionally invalid request/response fixtures.
+- [x] Extend Canon conformance validation to register the new schemas and fixtures.
+- [x] Validate the contract against the Canon six validation questions and record the decision in `07-meta-layer/authorization-assignment-provider-validation.md`.
+- [x] Prepare `CMP-20261001-01-authorization-assignment-provider.md` for Canon Evolution Protocol review.
+- [ ] Approve the contract through the Canon Evolution Protocol.
+- [ ] Publish a Canon minor release containing the provider contract.
+- [ ] Pin the new Canon release in `nexus-platform`.
+- [ ] Add a runtime `AuthorizationAssignmentProvider` adapter boundary.
+- [ ] Adapt the existing memory authorization registry to the provider boundary.
+- [ ] Add runtime contract tests for valid assignments, empty assignments, unknown roles, tenant mismatch, institution mismatch, and principal mismatch.
+- [ ] Add runtime failure tests for provider timeout, unavailable provider, malformed response, unsupported Canon release, and bounded cache expiry.
+- [ ] Add runtime audit and metrics evidence for provider outcomes without exposing provider credentials.
+- [ ] Add an external provider conformance implementation or contract-test double.
+- [ ] Validate the provider boundary with PostgreSQL-backed assignment persistence if durable assignments are introduced.
+- [ ] Record deployment, authentication, rotation, failover, and operational evidence for a real provider.
+
+The active item is the first unchecked governance step after the initial contract artifact slice: validate the contract against the Canon six validation questions before publishing a release.
 
 ## Completed In This Increment
 

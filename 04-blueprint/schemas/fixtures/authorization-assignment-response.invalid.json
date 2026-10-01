@@ -1,0 +1,12 @@
+{
+  "canon_release": "1.1.0",
+  "evaluated_at": "2026-10-01T12:00:00Z",
+  "assignment_version": "42",
+  "assignments": [
+    {
+      "role_id": "nexus:role:unknown-role",
+      "tenant_id": "tenant-amis-001",
+      "unexpected": true
+    }
+  ]
+}

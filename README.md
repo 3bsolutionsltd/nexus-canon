@@ -94,7 +94,7 @@ Before introducing any new term, feature name, or architecture concept into 3B N
 ### 4. Implementation and Conformance
 Use the Digital Workforce Transformation Framework in `05-dwtf/` for institutional discovery and deployment. Each Digital Worker must have a machine-readable manifest under `06-implementations/workers/` that conforms to `04-blueprint/schemas/digital-worker.schema.json` and maps all nine canonical layers. Execution records must conform to `04-blueprint/schemas/execution-record.schema.json`.
 
-Authorization is contract-first. `04-blueprint/schemas/authorization-permissions.json` defines the explicit permission catalog and the canonical role-to-permission mappings. Each role declares its allowed principal types, scope, permission set, and audit requirement. Runtime identity providers may issue the mapped permissions, but they must not invent role semantics outside this catalog.
+Authorization is contract-first. `04-blueprint/schemas/authorization-permissions.json` defines the explicit permission catalog and the canonical role-to-permission mappings. Each role declares its allowed principal types, scope, permission set, and audit requirement. Runtime identity providers may issue the mapped permissions, but they must not invent role semantics outside this catalog. The transport-neutral `04-blueprint/authorization-assignment-provider.md` contract defines how an external provider may supply assignment facts for Canon roles; it must not become a second permission or policy vocabulary.
 
 Run the local conformance check before proposing a release:
 

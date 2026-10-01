@@ -1,0 +1,8 @@
+{
+  "subject": "human-registrar-001",
+  "principal_type": "human",
+  "tenant_id": "tenant-amis-001",
+  "institution_id": "institution-amis-001",
+  "canon_release": "1.1.0",
+  "request_id": "request-assignment-001"
+}

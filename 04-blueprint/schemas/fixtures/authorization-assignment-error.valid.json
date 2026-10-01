@@ -1,0 +1,6 @@
+{
+  "code": "PROVIDER_UNAVAILABLE",
+  "message": "Assignment provider unavailable",
+  "request_id": "request-assignment-001",
+  "retryable": true
+}

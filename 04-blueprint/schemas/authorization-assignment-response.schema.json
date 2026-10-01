@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://3b-solutions.example/nexus/authorization-assignment-response.schema.json",
+  "title": "NexusAuthorizationAssignmentResponse",
+  "type": "object",
+  "required": ["canon_release", "evaluated_at", "assignment_version", "assignments"],
+  "properties": {
+    "canon_release": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "assignment_version": { "type": "string", "minLength": 1 },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role_id", "tenant_id"],
+        "properties": {
+          "role_id": { "type": "string", "pattern": "^nexus:role:[a-z0-9-]+$" },
+          "tenant_id": { "type": "string", "minLength": 1 },
+          "institution_id": { "type": "string", "minLength": 1 },
+          "assignment_id": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}
