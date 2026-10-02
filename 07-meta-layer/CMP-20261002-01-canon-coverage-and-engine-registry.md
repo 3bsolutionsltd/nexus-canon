@@ -222,9 +222,9 @@ No runtime repository may claim compatibility with the expanded Canon until the 
 
 ## 8. Approval Record
 
-- **Architecture decision:** [Pending]
-- **Approved Canon release:** [Pending]
-- **Approved by:** [Pending]
-- **Approval date:** [Pending]
-- **Published tag or commit:** [Pending]
+- **Architecture decision:** Approved
+- **Approved Canon release:** 1.3.0
+- **Approved by:** Stephen Omwony / NEXUS FOUNDER 
+- **Approval date:** 2026-10-02  
+- **Published tag or commit:** `6ccb0da` (pushed to `origin/main`)
 - **Runtime pin updated:** Confirmed at `1.3.0`; verified by the runtime release check.
