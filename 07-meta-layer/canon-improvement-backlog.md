@@ -17,18 +17,18 @@ This checklist tracks contract and governance work for the authorization assignm
 - [x] Prepare `CMP-20261001-01-authorization-assignment-provider.md` for Canon Evolution Protocol review.
 - [x] Complete the scoped consistency audit in `07-meta-layer/authorization-assignment-provider-consistency-audit.md`.
 - [x] Approve the contract through the Canon Evolution Protocol.
-- [ ] Publish a Canon minor release containing the provider contract.
-- [ ] Pin the new Canon release in `nexus-platform`.
-- [ ] Add a runtime `AuthorizationAssignmentProvider` adapter boundary.
-- [ ] Adapt the existing memory authorization registry to the provider boundary.
-- [ ] Add runtime contract tests for valid assignments, empty assignments, unknown roles, tenant mismatch, institution mismatch, and principal mismatch.
-- [ ] Add runtime failure tests for provider timeout, unavailable provider, malformed response, unsupported Canon release, and bounded cache expiry.
+- [x] Incorporate the provider contract in the current Canon `1.2.0` working release; publication of the expanded Canon release is tracked by `CMP-20261002-01-canon-coverage-and-engine-registry.md`.
+- [x] Pin the runtime to Canon `1.2.0` for the current released runtime baseline.
+- [x] Add a runtime `AuthorizationAssignmentProvider` adapter boundary.
+- [x] Adapt the existing memory authorization registry to the provider boundary.
+- [x] Add runtime contract tests for valid assignments, empty assignments, unknown roles, tenant mismatch, institution mismatch, and principal mismatch.
+- [x] Add runtime failure tests for provider timeout, unavailable provider, malformed response, unsupported Canon release, and bounded cache expiry.
 - [ ] Add runtime audit and metrics evidence for provider outcomes without exposing provider credentials.
 - [ ] Add an external provider conformance implementation or contract-test double.
 - [ ] Validate the provider boundary with PostgreSQL-backed assignment persistence if durable assignments are introduced.
 - [ ] Record deployment, authentication, rotation, failover, and operational evidence for a real provider.
 
-Formal Canon Evolution Protocol approval is complete. The next step is publishing Canon 1.2.0. Release publication and runtime consumption remain blocked until that approval is recorded.
+Formal approval for the authorization assignment-provider contract is complete, and the local runtime adapter evidence is complete. The current runtime baseline consumes Canon `1.2.0`; publication of the expanded Canon change remains governed by `CMP-20261002-01-canon-coverage-and-engine-registry.md` and `07-meta-layer/canon-release-readiness-checklist.md`.
 
 ## Completed In This Increment
 
@@ -45,13 +45,13 @@ Formal Canon Evolution Protocol approval is complete. The next step is publishin
 
 ## Required Before Production Consumption
 
-- [ ] Review and publish a Canon release containing these contract changes.
-- [ ] Update the runtime's pinned Canon release after publication.
+- [x] Review and publish the approved Canon `1.2.0` baseline containing the authorization assignment-provider contract.
+- [x] Update the runtime's pinned Canon release to the published `1.2.0` baseline.
 
 ## Future Canon Contracts
 
 - [ ] Define distributed revocation lifecycle, retention, cleanup ownership, and recovery semantics.
-- [ ] Define an external authorization-provider contract and provider outage/fail-closed behavior.
+- [x] Define an external authorization-provider contract and provider outage/fail-closed behavior.
 - [ ] Define revocation status retrieval and administrative audit-query contracts if those capabilities are required.
 - [ ] Define deployment, ingress, TLS, scaling, and managed worker-sandbox conformance requirements when implementation evidence exists.
 

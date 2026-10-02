@@ -25,8 +25,8 @@ The Canon follows a strict hierarchical knowledge framework[cite: 3, 5, 7, 13]:
 | **Level 2** | **Platform Manifesto** | Public-facing declaration of category beliefs and workforce-centric direction[cite: 3, 4, 5, 7, 13]. |
 | **Level 3** | **Reference Model** | The 9-Layer Workforce Architecture mapping outcomes to workforce composition[cite: 3, 5, 7, 13]. |
 | **Level 4** | **Platform Blueprint** | Technical architecture: 11 Core Platform Services & adjacent infrastructure isolation[cite: 2, 3, 5, 7, 8, 13, 14]. |
-| **Level 5** | **Transformation Framework** | The 8-stage methodology (DWTF) for client workforce discovery and deployment[cite: 3, 5, 7, 13]. |
-| **Level 6** | **Standards & Governance** | Operational standards, certification rules, and portfolio reinterpretation maps[cite: 3, 5, 6, 7, 10, 13]. |
+| **Level 5** | **Transformation Framework** | The 8-stage methodology (DWTF), including capacity measurement, for client workforce discovery and deployment[cite: 3, 5, 7, 13]. |
+| **Level 6** | **Standards & Governance** | Digital Worker, governance, partner certification, operational standards, and portfolio reinterpretation rules[cite: 3, 5, 6, 7, 10, 13]. |
 | **Level 7** | **Canon Meta-Layer** | Execution, consistency, lifecycle, versioning, and evolution controls for the Canon[cite: 3, 5, 7, 13]. |
 
 ---
@@ -50,17 +50,24 @@ nexus-canon/
 │   └── workforce-design.md            # Human & Digital Workforce composition patterns
 ├── 04-blueprint/
 │   ├── core-platform-services.md      # Level 4: The 11 Core Reusable Platform Engines
+│   ├── platform-engines.md            # Level 4: Engine specifications and legacy crosswalk
+│   ├── digital-worker-standard.md     # Level 4: Minimum Digital Worker requirements
+│   ├── governance-and-trust.md        # Level 4: Governance and trust controls
 │   ├── adjacent-infrastructure.md      # Integration rules for FinOS, GeoCore, Identity, etc.
 │   └── schemas/                        # OpenAPI, permission, role, worker, and data contracts
 ├── 05-dwtf/
-│   └── transformation-framework.md    # Level 5: 8-Stage Digital Workforce Transformation Framework
-└── 06-implementations/
+│   ├── transformation-framework.md    # Level 5: 8-Stage Digital Workforce Transformation Framework
+│   └── capacity-measurement.md        # Level 5: Capacity assessment and indicators
+├── 06-implementations/
     ├── portfolio-reinterpretation.md  # Level 6: Reinterpretation of 3B Solutions portfolio
+    ├── partner-certification-framework.md # Level 6: Partner lifecycle and certification
     ├── education-amis.md              # Education Workforce Reference Implementation
     ├── transport-transconnect.md      # Transport Workforce Reference Implementation
     ├── agriculture-farmconnect.md     # Agriculture Workforce Reference Implementation
     ├── faith-churchos.md              # Faith Workforce Reference Implementation
-    └── sme-localvibe.md               # SME / Commerce Workforce Reference Implementation
+    ├── sme-localvibe.md               # SME / Commerce Workforce Reference Implementation
+└── 07-meta-layer/
+    └── source-to-canon-coverage-matrix.md # Source corpus coverage and resolution status
 ```[cite: 1, 2, 3, 5, 6, 8, 10, 13, 14]
 
 ---

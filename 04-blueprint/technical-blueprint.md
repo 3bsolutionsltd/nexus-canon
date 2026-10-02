@@ -1,4 +1,4 @@
-# Level 4: Technical Blueprint — Platform Architecture & Infrastructure Stack
+# Level 4: Technical Blueprint ï¿½ Platform Architecture & Infrastructure Stack
 
 ## 1. Architectural Scope & Purpose
 The Technical Blueprint translates the 9-Layer Conceptual Reference Model into a physical software architecture. The 3B Nexus platform operates as the **Digital Workforce Operating System**, hosting industry-specific workforces (AMIS, TransConnect, FarmConnect, ChurchOS, LocalVibe) on a single shared infrastructure[cite: 8, 12].
@@ -19,7 +19,7 @@ The Technical Blueprint translates the 9-Layer Conceptual Reference Model into a
 | (Orchestrator | Task Delegation | Multi-Agent | Policy | Escalation | Telemetry)   |
 +-----------------------------------------------------------------------------------+
 |                             AGENT CORE SERVICES                                   |
-| (Identity | Memory | Knowledge | Reasoning | Workflow | Tool Reg | Decision | Comms)|
+| (Identity | Agent Runtime | Orchestration | Knowledge | Memory | Workflow | Decision | Communication | Integration | Analytics | Security & Governance)|
 +-----------------------------------------------------------------------------------+
 |                          PLATFORM SERVICES (SHARED)                               |
 |   (Auth & SSO | RBAC/ABAC | Tenant | Data | Document | Payment | Audit | Gateway) |

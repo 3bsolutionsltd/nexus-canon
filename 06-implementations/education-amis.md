@@ -1,7 +1,7 @@
-# Level 6: Implementation Standards — Education Workforce (AMIS)
+# Level 6: Implementation Standards ï¿½ Education Workforce (AMIS)
 
 ## 1. Context & Domain Scope
-The Education Workforce Reference Implementation (formerly AMIS) transforms educational institution administration—from primary schools to multi-campus universities—into a coordinated Hybrid Workforce.
+The Education Workforce Reference Implementation (formerly AMIS) transforms educational institution administrationï¿½from primary schools to multi-campus universitiesï¿½into a coordinated Hybrid Workforce.
 
 ---
 
@@ -19,7 +19,7 @@ The Education Workforce Reference Implementation (formerly AMIS) transforms educ
 * **Accountable Human Role:** Director of Academic Planning.
 * **Task Delegation Tier:** Tier 2 (Generates optimized schedules for human review).
 * **Escalation Triggers:** Resource overlap conflicts, lecturer unavailability overrides.
-* **Engines Used:** Reasoning Engine, Workflow Engine.
+* **Engines Used:** Agent Runtime, Workflow Engine.
 
 ### 2.3. Digital Student Success & Academic Advisor
 * **Primary Capacity Delivered:** Monitors student attendance, academic progression, and engagement telemetry to trigger early counseling interventions.
